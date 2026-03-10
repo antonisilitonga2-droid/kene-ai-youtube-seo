@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>KENE AI YOUTUBE SEO TOOL</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+text-align:center;
+padding:40px;
+}
+
+input,textarea{
+width:80%;
+padding:12px;
+margin:10px;
+border-radius:8px;
+border:none;
+}
+
+button{
+padding:14px 25px;
+margin:10px;
+background:#ff0055;
+border:none;
+color:white;
+font-size:16px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.box{
+margin-top:20px;
+padding:20px;
+background:#1e293b;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🚀 KENE AI YOUTUBE SEO TOOL</h1>
+
+<input id="keyword" placeholder="Keyword utama">
+
+<br>
+
+<input id="judul" placeholder="Judul video">
+
+<br>
+
+<textarea id="deskripsi" placeholder="Deskripsi video"></textarea>
+
+<br>
+
+<button onclick="analisa()">ANALISA SEO</button>
+<button onclick="ai()">GENERATE AI</button>
+
+<div class="box" id="score"></div>
+<div class="box" id="aihasil"></div>
+
+<script>
+
+function analisa(){
+
+let keyword=document.getElementById("keyword").value.toLowerCase();
+let judul=document.getElementById("judul").value.toLowerCase();
+let deskripsi=document.getElementById("deskripsi").value.toLowerCase();
+
+let score=0;
+
+if(judul.includes(keyword)) score+=40;
+if(deskripsi.includes(keyword)) score+=30;
+if(judul.length>40 && judul.length<70) score+=30;
+
+document.getElementById("score").innerHTML=
+"<h2>SEO SCORE : "+score+"/100</h2>";
+
+}
+
+function ai(){
+
+let keyword=document.getElementById("keyword").value;
+
+let judulAI=[
+keyword+" Viral 2026",
+keyword+" Remix Terbaru",
+keyword+" Full Bass Viral TikTok",
+"DJ "+keyword+" Terbaru",
+"Lagu "+keyword+" Remix Viral"
+];
+
+let tags=[
+keyword,
+keyword+" remix",
+keyword+" viral",
+keyword+" terbaru",
+"dangdut remix",
+"lagu viral tiktok",
+"dangdut electone",
+"remix dangdut viral"
+];
+
+document.getElementById("aihasil").innerHTML=
+"<h3>AI Judul:</h3>"+judulAI.join("<br>")+"<br><br><h3>AI Tag:</h3>"+tags.join(", ");
+
+}
+
+</script>
+
+</body>
+</html>
